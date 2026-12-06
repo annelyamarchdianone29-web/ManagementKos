@@ -19,13 +19,16 @@ class KamarController extends Controller
 
     public function toggle(Kamar $kamar)
     {
-        if ($kamar->is_active == 0 && $kamar->status_kamar == 0) {
+        if ($kamar->is_active == Kamar::AKTIF && $kamar->status_kamar == Kamar::TERISI) {
             return back()->with('error', 'Kamar sedang ditempati, tidak bisa dinonaktifkan.');
         }
 
-        $kamar->update(['is_active' => $kamar->is_active == 0 ? 0 : 1]);
 
-        return back()->with('success', $kamar->is_active == 0
+        $kamar->update([
+            'is_active' => $kamar->is_active == Kamar::AKTIF ? Kamar::NONAKTIF : Kamar::AKTIF,
+        ]);
+
+        return back()->with('success', $kamar->is_active == Kamar::NONAKTIF
             ? 'kamar berhasil dinonaktifkan'
             : 'kamar berhasil diaktifkan');
     }

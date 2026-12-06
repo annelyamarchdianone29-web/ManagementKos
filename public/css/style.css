@@ -1175,3 +1175,58 @@ body.bg-light .card h4 {
         transition-duration: 0.001ms !important;
     }
 }
+
+/* ==========================================================================
+   Rapikan tabel Pembayaran
+   Selector :has(th:nth-child(7)) hanya kena tabel yang punya 7 kolom,
+   dan hanya tabel Pembayaran yang punya 7 kolom, jadi halaman lain aman.
+   ========================================================================== */
+
+/* header lebih ringkas supaya tabel muat di layar */
+.table-responsive:has(thead th:nth-child(7)) .table > thead > tr > th {
+    padding: 0.85rem 0.7rem;
+    font-size: 0.66rem;
+    letter-spacing: 0.06em;
+}
+
+/* isi sel: tidak turun baris, padding lebih kecil */
+.table-responsive:has(thead th:nth-child(7)) .table > tbody > tr > td {
+    padding: 0.8rem 0.7rem;
+    white-space: nowrap;
+}
+
+/* kolom kode transaksi: huruf monospace supaya rapi dan sejajar */
+.table-responsive:has(thead th:nth-child(7))
+    .table
+    > tbody
+    > tr
+    > td:first-child {
+    font-family: var(--kos-font-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.02em;
+}
+
+/* tombol tetap satu baris */
+.table-responsive:has(thead th:nth-child(7)) .btn {
+    white-space: nowrap;
+}
+
+/* title bar tetap terlihat walau tabel di-scroll ke samping */
+.table-responsive:has(thead th:nth-child(7))::before {
+    position: sticky;
+    left: 0;
+}
+
+/* kolom "Aksi" di semua tabel yang punya Aksi: judul dan isi rata tengah */
+.table-responsive:has(thead th:nth-child(6))
+    .table
+    > thead
+    > tr
+    > th:last-child,
+.table-responsive:has(thead th:nth-child(6))
+    .table
+    > tbody
+    > tr
+    > td:last-child {
+    text-align: center;
+}
