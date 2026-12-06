@@ -1,0 +1,1177 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1;1,9..144,100..900,0..100,0..1&family=Pixelify+Sans:wght@400..700&family=Space+Mono:wght@400;700&display=swap");
+
+/* -------------------------------------------------------------------------
+   1. Design tokens
+   ------------------------------------------------------------------------- */
+:root {
+    /* palette utama (Girl's World) */
+    --kos-blush: #cda1a2;
+    --kos-rose: #cf7382;
+    --kos-mauve: #795654;
+    --kos-crimson: #a3334b;
+    --kos-wine: #551c25;
+
+    /* turunan */
+    --kos-bg: #fbf1ef;
+    --kos-surface: #fffaf8;
+    --kos-pink-50: #f8e3e3;
+    --kos-pink-100: #f3cdd2;
+    --kos-crimson-dark: #822539;
+    --kos-mauve-dark: #5f4140;
+    --kos-ink: #2a0f16;
+    --kos-muted: #8a6a6c;
+    --kos-line: #e9cfd1;
+
+    --kos-font-display: "Pixelify Sans", "Courier New", monospace;
+    --kos-font-body: "Fraunces", Georgia, "Times New Roman", serif;
+    --kos-font-mono: "Space Mono", "Courier New", monospace;
+
+    --kos-radius: 18px;
+    --kos-radius-sm: 12px;
+    --kos-hard: 5px 5px 0 var(--kos-wine); /* bayangan keras ala sticker */
+    --kos-hard-sm: 3px 3px 0 var(--kos-wine);
+    --kos-sidebar-w: 264px;
+
+    --kos-chrome: linear-gradient(
+        180deg,
+        #fff 0%,
+        #f8dfe2 46%,
+        #e9b9c0 52%,
+        #fbe9ea 100%
+    );
+    --kos-gloss: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.55) 0%,
+        rgba(255, 255, 255, 0.12) 48%,
+        rgba(255, 255, 255, 0) 52%,
+        rgba(0, 0, 0, 0.08) 100%
+    );
+
+    /* variabel Bootstrap */
+    --bs-body-font-family: var(--kos-font-body);
+    --bs-body-color: var(--kos-ink);
+    --bs-body-bg: var(--kos-bg);
+    --bs-link-color: var(--kos-crimson);
+    --bs-link-hover-color: var(--kos-wine);
+    --bs-border-color: var(--kos-line);
+    --bs-primary: var(--kos-crimson);
+    --bs-danger: var(--kos-wine);
+}
+
+/* -------------------------------------------------------------------------
+   2. Dasar
+   ------------------------------------------------------------------------- */
+body {
+    font-family: var(--kos-font-body);
+    font-optical-sizing: auto;
+    font-variation-settings:
+        "SOFT" 100,
+        "WONK" 1;
+    color: var(--kos-ink);
+    background-color: var(--kos-bg);
+    /* kisi titik + dua "blob" warna di pojok */
+    background-image:
+        radial-gradient(
+            circle at 92% 4%,
+            rgba(207, 115, 130, 0.28),
+            transparent 34%
+        ),
+        radial-gradient(
+            circle at 6% 96%,
+            rgba(205, 161, 162, 0.35),
+            transparent 38%
+        ),
+        radial-gradient(rgba(85, 28, 37, 0.16) 1px, transparent 1.6px);
+    background-size:
+        auto,
+        auto,
+        20px 20px;
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.h1,
+.h2,
+.h3,
+.h4,
+.h5,
+.h6 {
+    font-family: var(--kos-font-display);
+    font-weight: 700;
+    letter-spacing: 0;
+    font-variant-ligatures: none; /* font pixel: "fi" jangan digabung jadi satu huruf */
+    color: var(--kos-wine);
+}
+
+a {
+    text-underline-offset: 3px;
+}
+::selection {
+    background: var(--kos-rose);
+    color: #fff;
+}
+
+.table,
+.card h3 {
+    font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* -------------------------------------------------------------------------
+   3. Menu samping (elemen .sidebar di layout dijadikan panel kiri)
+   ------------------------------------------------------------------------- */
+.sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 100;
+    width: var(--kos-sidebar-w);
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+    padding: 1.7rem 1.15rem 1.3rem;
+    overflow-y: auto;
+    color: #fff;
+    border-right: 3px solid var(--kos-wine);
+    background-color: var(--kos-crimson);
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+        linear-gradient(180deg, var(--kos-crimson) 0%, var(--kos-wine) 100%);
+    background-size:
+        26px 26px,
+        26px 26px,
+        auto;
+}
+
+.sidebar .navbar-brand {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-family: var(--kos-font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: 0;
+    white-space: normal;
+    color: #fff !important;
+    text-decoration: none;
+    text-shadow: 3px 3px 0 var(--kos-wine);
+}
+.sidebar .navbar-brand::before {
+    content: "✦ ";
+    color: var(--kos-pink-100);
+    text-shadow: none;
+}
+.sidebar .navbar-brand {
+    display: block;
+    padding-bottom: 1.3rem;
+    border-bottom: 2px dashed rgba(255, 255, 255, 0.42);
+}
+
+.sidebar .navbar-nav {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.55rem;
+    margin: 0;
+}
+
+.sidebar .nav-link {
+    display: block;
+    padding: 0.7rem 1.1rem;
+    border: 2px solid transparent;
+    border-radius: 999px;
+    font: 700 0.8rem/1.2 var(--kos-font-mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.88);
+    transition:
+        transform 0.12s,
+        background 0.12s,
+        color 0.12s;
+}
+.sidebar .nav-link:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.13);
+    border-color: rgba(255, 255, 255, 0.4);
+    transform: translateY(-1px);
+}
+.sidebar .nav-link.active {
+    color: var(--kos-wine);
+    background: var(--kos-chrome);
+    border-color: var(--kos-wine);
+    box-shadow: var(--kos-hard-sm);
+    transform: translate(-1px, -1px);
+}
+.sidebar .nav-link.active::before {
+    content: "[ ";
+}
+.sidebar .nav-link.active::after {
+    content: " ]";
+}
+
+.sidebar-bottom {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.85rem;
+}
+.sidebar form {
+    margin: 0;
+}
+
+.sidebar .user-info {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 0.65rem;
+    align-items: center;
+    margin: 0;
+    padding: 0.3rem 1rem 0.3rem 0.35rem;
+    line-height: 1.15;
+    border: 2px dashed rgba(255, 255, 255, 0.42);
+    border-radius: 999px;
+    background: rgba(85, 28, 37, 0.4);
+}
+.sidebar .user-info strong {
+    grid-column: 2;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #fff;
+}
+.sidebar .user-info small {
+    grid-column: 2;
+    max-width: 190px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-family: var(--kos-font-mono);
+    font-size: 0.62rem;
+    color: var(--kos-pink-100);
+}
+.kos-avatar {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border: 2px solid var(--kos-wine);
+    border-radius: 50%;
+    background: var(--kos-chrome);
+    box-shadow: 2px 2px 0 var(--kos-wine);
+    font: 800 1.1rem/1 var(--kos-font-display);
+    text-transform: uppercase;
+    color: var(--kos-wine);
+}
+
+/* -------------------------------------------------------------------------
+   4. Konten utama
+   ------------------------------------------------------------------------- */
+.main-content {
+    min-height: 100vh;
+    margin-left: var(--kos-sidebar-w);
+    padding: 0 2.75rem 2.5rem;
+}
+
+/* judul halaman — besar, ala poster */
+.main-content > h1.h3 {
+    position: relative;
+    margin: 2.6rem 0 1.7rem !important;
+    font-size: clamp(2.6rem, 5vw, 4.4rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    color: var(--kos-wine);
+    text-shadow: 4px 4px 0 var(--kos-blush);
+}
+/* halaman form: judul ada di dalam <form>, beri jarak dari tepi atas */
+.main-content > form {
+    padding-top: 2.6rem;
+}
+
+.main-content > h3.fw-bold {
+    margin: -1rem 0 1.7rem !important;
+    font-size: 1.15rem;
+    font-weight: 500 !important;
+    font-style: normal;
+    color: var(--kos-mauve);
+}
+
+.main-content h3 {
+    font-size: 1.6rem;
+    font-style: normal;
+    font-weight: 700;
+}
+.main-content h3.h5 {
+    font-size: 1.25rem;
+}
+
+/* -------------------------------------------------------------------------
+   5. Kartu
+   ------------------------------------------------------------------------- */
+.card {
+    position: relative;
+    background: var(--kos-surface);
+    border: 2px solid var(--kos-wine);
+    border-radius: var(--kos-radius);
+    box-shadow: var(--kos-hard);
+}
+.card-body {
+    padding: 1.25rem 1.4rem 1.35rem;
+}
+
+/* kartu statistik di dashboard: seperti stiker yang ditempel miring */
+.row > [class*="col-"] > .card {
+    height: 100%;
+    background: var(--kos-pink-100);
+    transform: rotate(-1deg);
+    transition:
+        transform 0.18s,
+        box-shadow 0.18s;
+}
+.row > [class*="col-"]:nth-child(2) > .card {
+    background: #efd2d0;
+    transform: rotate(0.9deg);
+}
+.row > [class*="col-"]:nth-child(3) > .card {
+    background: var(--kos-blush);
+    transform: rotate(-0.7deg);
+}
+.row > [class*="col-"]:nth-child(4) > .card {
+    background: var(--kos-crimson);
+    color: #fff;
+    transform: rotate(1.1deg);
+}
+.row > [class*="col-"] > .card:hover {
+    transform: rotate(0) translate(-2px, -3px);
+    box-shadow: 8px 8px 0 var(--kos-wine);
+}
+.row > [class*="col-"] > .card::after {
+    content: "✦";
+    position: absolute;
+    top: 0.55rem;
+    right: 0.8rem;
+    font-size: 1.1rem;
+    color: var(--kos-wine);
+    opacity: 0.55;
+}
+.row > [class*="col-"]:nth-child(4) > .card::after {
+    color: #fff;
+}
+
+.card .card-body p {
+    margin-bottom: 0.4rem !important;
+    font: 700 0.72rem/1.2 var(--kos-font-mono);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--kos-mauve-dark);
+}
+.card .card-body p::before {
+    content: "[ ";
+}
+.card .card-body p::after {
+    content: " ]";
+}
+.card .card-body h3 {
+    margin: 0;
+    font-size: clamp(1.5rem, 1.85vw, 2.2rem);
+    font-style: normal;
+    font-weight: 700;
+    letter-spacing: 0;
+    white-space: nowrap;
+    color: var(--kos-wine);
+}
+.row > [class*="col-"]:nth-child(4) > .card .card-body p,
+.row > [class*="col-"]:nth-child(4) > .card .card-body h3 {
+    color: #fff;
+}
+
+/* kartu form: dibuat seperti jendela */
+.card.card-body {
+    max-width: 660px;
+    padding: 0 1.75rem 1.75rem;
+    overflow: hidden;
+}
+
+/* -------------------------------------------------------------------------
+   6. "Jendela" (title bar untuk tabel & kartu form)
+   ------------------------------------------------------------------------- */
+.table-responsive::before,
+.card.card-body::before {
+    content: "● ● ●";
+    display: block;
+    padding: 0.55rem 1rem;
+    border-bottom: 2px solid var(--kos-wine);
+    background: var(--kos-chrome);
+    font: 700 0.75rem/1 var(--kos-font-mono);
+    letter-spacing: 0.1em;
+    color: var(--kos-wine);
+    white-space: nowrap;
+}
+.card.card-body::before {
+    margin: 0 -1.75rem 1.5rem;
+}
+
+/* -------------------------------------------------------------------------
+   7. Tabel
+   ------------------------------------------------------------------------- */
+.table-responsive {
+    background: var(--kos-surface);
+    border: 2px solid var(--kos-wine);
+    border-radius: var(--kos-radius);
+    box-shadow: 7px 7px 0 var(--kos-wine);
+}
+
+.table {
+    --bs-table-bg: transparent;
+    --bs-table-striped-bg: rgba(243, 205, 210, 0.32);
+    --bs-table-hover-bg: rgba(207, 115, 130, 0.22);
+    --bs-table-border-color: var(--kos-line);
+    margin-bottom: 0;
+}
+
+.table > thead > tr > th {
+    padding: 0.9rem 1rem;
+    background: var(--kos-pink-100);
+    color: var(--kos-wine);
+    border-bottom: 2px solid var(--kos-wine);
+    font: 700 0.72rem/1.2 var(--kos-font-mono);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+.table > thead > tr > th::before {
+    content: "[";
+    margin-right: 0.3em;
+    opacity: 0.5;
+}
+.table > thead > tr > th::after {
+    content: "]";
+    margin-left: 0.3em;
+    opacity: 0.5;
+}
+
+.table > tbody > tr > td {
+    padding: 0.85rem 1rem;
+    border-bottom: 1.5px dashed var(--kos-line);
+}
+.table > tbody > tr:last-child > td {
+    border-bottom: 0;
+}
+
+/* -------------------------------------------------------------------------
+   8. Tombol (pil glossy + bayangan keras)
+   ------------------------------------------------------------------------- */
+.btn {
+    --bs-btn-font-weight: 700;
+    --bs-btn-border-width: 2px;
+    --bs-btn-border-radius: 999px;
+    font-family: var(--kos-font-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border-color: var(--kos-wine);
+    background-image: var(--kos-gloss);
+    box-shadow: var(--kos-hard-sm);
+    transition:
+        transform 0.1s,
+        box-shadow 0.1s,
+        background-color 0.15s;
+}
+.btn-sm {
+    --bs-btn-padding-y: 0.3rem;
+    --bs-btn-padding-x: 0.75rem;
+    --bs-btn-font-size: 0.7rem;
+    box-shadow: 2px 2px 0 var(--kos-wine);
+}
+.btn:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 var(--kos-wine);
+}
+.btn:active {
+    transform: translate(3px, 3px);
+    box-shadow: 0 0 0 var(--kos-wine);
+}
+.btn:focus-visible {
+    outline: 3px dashed var(--kos-rose);
+    outline-offset: 3px;
+}
+
+.btn-primary {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: var(--kos-crimson);
+    --bs-btn-border-color: var(--kos-wine);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: var(--kos-crimson-dark);
+    --bs-btn-hover-border-color: var(--kos-wine);
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: var(--kos-crimson-dark);
+    --bs-btn-active-border-color: var(--kos-wine);
+}
+.btn-success {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: var(--kos-mauve);
+    --bs-btn-border-color: var(--kos-wine);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: var(--kos-mauve-dark);
+    --bs-btn-hover-border-color: var(--kos-wine);
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: var(--kos-mauve-dark);
+    --bs-btn-active-border-color: var(--kos-wine);
+}
+.btn-danger {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: var(--kos-wine);
+    --bs-btn-border-color: var(--kos-wine);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #3d1119;
+    --bs-btn-hover-border-color: var(--kos-wine);
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: #3d1119;
+    --bs-btn-active-border-color: var(--kos-wine);
+}
+.btn-warning {
+    --bs-btn-color: var(--kos-wine);
+    --bs-btn-bg: var(--kos-rose);
+    --bs-btn-border-color: var(--kos-wine);
+    --bs-btn-hover-color: var(--kos-wine);
+    --bs-btn-hover-bg: #dd8c99;
+    --bs-btn-hover-border-color: var(--kos-wine);
+    --bs-btn-active-color: var(--kos-wine);
+    --bs-btn-active-bg: #dd8c99;
+    --bs-btn-active-border-color: var(--kos-wine);
+}
+.btn-secondary {
+    --bs-btn-color: var(--kos-wine);
+    --bs-btn-bg: var(--kos-surface);
+    --bs-btn-border-color: var(--kos-wine);
+    --bs-btn-hover-color: var(--kos-wine);
+    --bs-btn-hover-bg: var(--kos-pink-100);
+    --bs-btn-hover-border-color: var(--kos-wine);
+    --bs-btn-active-color: var(--kos-wine);
+    --bs-btn-active-bg: var(--kos-pink-100);
+    --bs-btn-active-border-color: var(--kos-wine);
+}
+
+/* tombol logout di sidebar: bayangan gelap di atas latar gelap kurang terlihat */
+.sidebar .btn.w-100 {
+    width: 100% !important;
+} /* menu samping: tombol Logout selebar panel */
+.sidebar .btn-danger {
+    background-color: var(--kos-rose);
+    color: var(--kos-wine);
+    box-shadow: 3px 3px 0 #2a0f16;
+}
+.sidebar .btn-danger:hover {
+    background-color: #dd8c99;
+    box-shadow: 5px 5px 0 #2a0f16;
+}
+
+/* -------------------------------------------------------------------------
+   9. Form
+   ------------------------------------------------------------------------- */
+.form-label {
+    margin-bottom: 0.4rem;
+    font: 700 0.74rem/1.2 var(--kos-font-mono);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--kos-wine);
+}
+.form-label::before {
+    content: "> ";
+    color: var(--kos-rose);
+}
+
+.form-control,
+.form-select {
+    padding: 0.7rem 1rem;
+    background-color: #fff;
+    border: 2px solid var(--kos-wine);
+    border-radius: var(--kos-radius-sm);
+    box-shadow: inset 2px 2px 0 rgba(85, 28, 37, 0.08);
+    font-family: inherit;
+    color: var(--kos-ink);
+    transition:
+        box-shadow 0.12s,
+        transform 0.12s;
+}
+.form-control::placeholder {
+    color: #b49a9b;
+    font-style: italic;
+}
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--kos-wine);
+    background-color: #fff;
+    box-shadow: 4px 4px 0 var(--kos-rose);
+    transform: translate(-1px, -1px);
+}
+.form-control.is-invalid,
+.form-select.is-invalid {
+    border-color: var(--kos-crimson);
+    background-image: none;
+}
+.form-control.is-invalid:focus,
+.form-select.is-invalid:focus {
+    box-shadow: 4px 4px 0 var(--kos-crimson);
+}
+.invalid-feedback {
+    margin-top: 0.4rem;
+    font: 700 0.76rem/1.3 var(--kos-font-mono);
+    color: var(--kos-crimson);
+}
+.invalid-feedback::before {
+    content: "! ";
+}
+
+/* -------------------------------------------------------------------------
+   10. Alert (cadangan — kalau JS gagal, pesan tetap terlihat rapi)
+   ------------------------------------------------------------------------- */
+.alert {
+    border: 2px solid var(--kos-wine);
+    border-radius: var(--kos-radius-sm);
+    box-shadow: var(--kos-hard-sm);
+    font-weight: 600;
+}
+.alert-success {
+    background: var(--kos-pink-100);
+    color: var(--kos-wine);
+}
+.alert-danger {
+    background: var(--kos-crimson);
+    color: #fff;
+}
+
+/* -------------------------------------------------------------------------
+   11. Badge status (dibuat otomatis oleh script.js)
+   ------------------------------------------------------------------------- */
+.kos-badge {
+    display: inline-block;
+    padding: 0.22rem 0.75rem;
+    border: 2px solid var(--kos-wine);
+    border-radius: 999px;
+    font: 700 0.68rem/1.3 var(--kos-font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    background-image: var(--kos-gloss);
+}
+.kos-badge--ok {
+    background-color: var(--kos-rose);
+    color: var(--kos-wine);
+}
+.kos-badge--bad {
+    background-color: var(--kos-wine);
+    color: #fff;
+}
+.kos-badge--neutral {
+    background-color: var(--kos-blush);
+    color: var(--kos-wine);
+}
+
+/* -------------------------------------------------------------------------
+   12. Pop-up konfirmasi (jendela dialog)
+   ------------------------------------------------------------------------- */
+.kos-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background: rgba(85, 28, 37, 0.55);
+    background-image: radial-gradient(
+        rgba(255, 255, 255, 0.18) 1px,
+        transparent 1.6px
+    );
+    background-size: 14px 14px;
+    opacity: 0;
+    transition: opacity 0.16s ease;
+}
+.kos-modal-backdrop.is-open {
+    opacity: 1;
+}
+
+.kos-modal {
+    width: min(440px, 100%);
+    overflow: hidden;
+    background: var(--kos-surface);
+    border: 3px solid var(--kos-wine);
+    border-radius: var(--kos-radius);
+    box-shadow: 9px 9px 0 var(--kos-wine);
+    text-align: center;
+    transform: translateY(18px) rotate(-1.5deg) scale(0.95);
+    transition: transform 0.24s cubic-bezier(0.2, 1.1, 0.3, 1.3);
+}
+.kos-modal-backdrop.is-open .kos-modal {
+    transform: none;
+}
+
+.kos-modal__bar {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.6rem 1rem;
+    border-bottom: 3px solid var(--kos-wine);
+    background: var(--kos-chrome);
+    font: 700 0.74rem/1 var(--kos-font-mono);
+    letter-spacing: 0.1em;
+    color: var(--kos-wine);
+}
+.kos-modal__dots {
+    letter-spacing: 0.25em;
+}
+.kos-modal__body {
+    padding: 1.8rem 1.6rem 1.5rem;
+}
+
+.kos-modal__icon {
+    display: grid;
+    place-items: center;
+    width: 66px;
+    height: 66px;
+    margin: 0 auto 1rem;
+    border: 3px solid var(--kos-wine);
+    border-radius: 50%;
+    background: var(--kos-pink-100) var(--kos-gloss);
+    box-shadow: 3px 3px 0 var(--kos-wine);
+    color: var(--kos-crimson);
+}
+.kos-modal__icon svg {
+    width: 32px;
+    height: 32px;
+}
+.kos-modal--danger .kos-modal__icon {
+    background-color: var(--kos-crimson);
+    color: #fff;
+}
+
+.kos-modal__title {
+    margin: 0 0 0.4rem;
+    font-size: 1.9rem;
+    font-weight: 700;
+    font-style: normal;
+    letter-spacing: 0;
+    color: var(--kos-wine);
+}
+.kos-modal__text {
+    margin: 0 0 1.6rem;
+    color: var(--kos-mauve-dark);
+    font-size: 1.08rem;
+    line-height: 1.45;
+}
+.kos-modal__actions {
+    display: flex;
+    gap: 0.8rem;
+}
+.kos-modal__actions .btn {
+    flex: 1;
+    padding: 0.7rem 1rem;
+}
+
+/* -------------------------------------------------------------------------
+   13. Toast (pesan sukses / error dari session)
+   ------------------------------------------------------------------------- */
+.kos-toast-stack {
+    position: fixed;
+    top: 5.4rem;
+    right: 1.25rem;
+    z-index: 1300;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    width: min(390px, calc(100vw - 2.5rem));
+    pointer-events: none;
+}
+
+.kos-toast {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.95rem 2.6rem 0.95rem 1rem;
+    overflow: hidden;
+    background: var(--kos-pink-100);
+    border: 2px solid var(--kos-wine);
+    border-radius: var(--kos-radius-sm);
+    box-shadow: 5px 5px 0 var(--kos-wine);
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--kos-wine);
+    pointer-events: auto;
+    opacity: 0;
+    transform: translateX(30px) rotate(2deg);
+    transition:
+        opacity 0.22s ease,
+        transform 0.3s cubic-bezier(0.2, 1.1, 0.3, 1.3);
+}
+.kos-toast.is-in {
+    opacity: 1;
+    transform: none;
+}
+.kos-toast.is-out {
+    opacity: 0;
+    transform: translateX(30px) rotate(2deg);
+}
+
+.kos-toast__icon {
+    flex: none;
+    width: 24px;
+    height: 24px;
+    margin-top: 1px;
+}
+.kos-toast__icon svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+.kos-toast__msg {
+    flex: 1;
+}
+
+.kos-toast__close {
+    position: absolute;
+    top: 0.4rem;
+    right: 0.5rem;
+    width: 26px;
+    height: 26px;
+    border: 2px solid var(--kos-wine);
+    border-radius: 50%;
+    background: #fff;
+    color: var(--kos-wine);
+    font: 700 1rem/1 var(--kos-font-mono);
+    cursor: pointer;
+}
+.kos-toast__close:hover {
+    background: var(--kos-rose);
+}
+
+.kos-toast__bar {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 5px;
+    width: 100%;
+    background: var(--kos-wine);
+    transform-origin: left;
+    animation: kos-bar linear forwards;
+}
+@keyframes kos-bar {
+    from {
+        transform: scaleX(1);
+    }
+    to {
+        transform: scaleX(0);
+    }
+}
+.kos-toast:hover .kos-toast__bar {
+    animation-play-state: paused;
+}
+
+.kos-toast--error {
+    background: var(--kos-crimson);
+    color: #fff;
+}
+.kos-toast--error .kos-toast__bar {
+    background: #fff;
+}
+.kos-toast--error .kos-toast__close {
+    border-color: #fff;
+    background: var(--kos-wine);
+    color: #fff;
+}
+
+/* -------------------------------------------------------------------------
+   14. Halaman login (aktif kalau style.css ikut dipasang di login)
+   ------------------------------------------------------------------------- */
+body.bg-light {
+    background-color: var(--kos-bg) !important;
+}
+body.bg-light .card {
+    padding: 0 !important;
+    overflow: hidden;
+    border-radius: var(--kos-radius) !important;
+    box-shadow: 9px 9px 0 var(--kos-wine) !important;
+    border: 3px solid var(--kos-wine) !important;
+    transform: rotate(-0.6deg);
+}
+body.bg-light .card::before {
+    content: "● ● ●";
+    display: block;
+    margin-bottom: 1.5rem;
+    padding: 0.6rem 1rem;
+    border-bottom: 3px solid var(--kos-wine);
+    background: var(--kos-chrome);
+    font: 700 0.75rem/1 var(--kos-font-mono);
+    letter-spacing: 0.1em;
+    color: var(--kos-wine);
+}
+body.bg-light .card > * {
+    margin-left: 1.5rem;
+    margin-right: 1.5rem;
+}
+body.bg-light .card > form {
+    margin-bottom: 1.5rem;
+}
+body.bg-light .card h4 {
+    font-size: 2.6rem;
+    font-weight: 700;
+    font-style: normal;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    color: var(--kos-wine);
+    text-shadow: 3px 3px 0 var(--kos-blush);
+}
+
+/* -------------------------------------------------------------------------
+   15. Dashboard (kelas .is-dashboard dipasang oleh script.js)
+       urutan: judul -> sapaan -> satu kartu statistik -> tabel tagihan
+   ------------------------------------------------------------------------- */
+/* sapaan = balon bicara + maskot (maskot disisipkan script.js) */
+.is-dashboard > h3.fw-bold {
+    position: relative;
+    margin: 0.4rem 0 2.2rem 124px !important;
+    padding: 1.15rem 1.4rem;
+    border: 2px solid var(--kos-wine);
+    border-radius: var(--kos-radius);
+    background: var(--kos-surface);
+    box-shadow: var(--kos-hard);
+    font-size: 1.5rem;
+    font-weight: 600 !important;
+    font-style: normal;
+    line-height: 1.25;
+    color: var(--kos-wine);
+}
+.is-dashboard > h3.fw-bold::before {
+    /* ekor balon */
+    content: "";
+    position: absolute;
+    left: -11px;
+    top: 50%;
+    width: 18px;
+    height: 18px;
+    margin-top: -9px;
+    border: solid var(--kos-wine);
+    border-width: 0 0 2px 2px;
+    background: var(--kos-surface);
+    transform: rotate(45deg);
+}
+.kos-mascot {
+    position: absolute;
+    left: -126px;
+    top: 50%;
+    width: 98px;
+    height: 98px;
+    margin-top: -49px;
+    animation: kos-bob 2.8s ease-in-out infinite;
+}
+.kos-mascot svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: visible;
+}
+@keyframes kos-bob {
+    50% {
+        transform: translateY(-6px) rotate(-3deg);
+    }
+}
+
+/* satu kartu statistik: Kamar Ready | Kamar Terisi | Total Penghuni */
+.is-dashboard > .row {
+    --bs-gutter-x: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin: 0 0 2.4rem !important;
+    overflow: hidden;
+    background: var(--kos-surface);
+    border: 2px solid var(--kos-wine);
+    border-radius: var(--kos-radius);
+    box-shadow: 7px 7px 0 var(--kos-wine);
+}
+.is-dashboard > .row::before {
+    content: "● ● ●";
+    grid-column: 1 / -1;
+    padding: 0.55rem 1rem;
+    border-bottom: 2px solid var(--kos-wine);
+    background: var(--kos-chrome);
+    font: 700 0.75rem/1 var(--kos-font-mono);
+    letter-spacing: 0.1em;
+    color: var(--kos-wine);
+}
+.is-dashboard > .row > [class*="col-"] {
+    width: auto;
+    max-width: none;
+    margin: 0 !important;
+    padding: 0;
+    flex: none;
+}
+
+.is-dashboard > .row > [class*="col-"] > .card {
+    height: 100%;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    transform: none;
+}
+.is-dashboard > .row > [class*="col-"] > .card::after {
+    display: none;
+}
+.is-dashboard > .row > [class*="col-"]:nth-child(2) > .card,
+.is-dashboard > .row > [class*="col-"]:nth-child(3) > .card {
+    border-left: 2px dashed var(--kos-blush);
+}
+
+.is-dashboard .card-body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+    padding: 1.4rem 1.5rem 1.5rem;
+}
+.is-dashboard .card-body::before {
+    /* ikon bulat */
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    margin-bottom: 0.35rem;
+    border: 2px solid var(--kos-wine);
+    border-radius: 50%;
+    background: var(--kos-pink-100) var(--kos-gloss);
+    box-shadow: 2px 2px 0 var(--kos-wine);
+    font: 700 1.1rem/1 var(--kos-font-mono);
+    color: var(--kos-wine);
+}
+.is-dashboard .row > [class*="col-"]:nth-child(1) .card-body::before {
+    content: "✦";
+}
+.is-dashboard .row > [class*="col-"]:nth-child(2) .card-body::before {
+    content: "⌂";
+}
+.is-dashboard .row > [class*="col-"]:nth-child(3) .card-body::before {
+    content: "☺";
+}
+
+.is-dashboard .card .card-body h3 {
+    order: 1;
+    font-size: 2.8rem;
+    line-height: 1;
+}
+.is-dashboard .card .card-body p {
+    order: 2;
+    margin: 0 !important;
+    font-size: 0.72rem;
+    line-height: 1.35;
+    letter-spacing: 0.1em;
+}
+.is-dashboard .card .card-body p::before,
+.is-dashboard .card .card-body p::after {
+    content: none;
+}
+
+/* -------------------------------------------------------------------------
+   16. Responsif
+   ------------------------------------------------------------------------- */
+@media (max-width: 991.98px) {
+    /* di layar kecil, menu samping berubah jadi bar di atas */
+    .sidebar {
+        position: static;
+        width: auto;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.8rem 1rem;
+        padding: 0.85rem 1rem;
+        overflow: visible;
+        border-right: 0;
+        border-bottom: 3px solid var(--kos-wine);
+    }
+    .sidebar .navbar-brand {
+        padding-bottom: 0;
+        border-bottom: 0;
+        font-size: 1.35rem;
+    }
+    .sidebar .navbar-nav {
+        order: 3;
+        flex: 0 0 100%;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+    }
+    .sidebar .nav-link {
+        padding: 0.5rem 0.85rem;
+    }
+    .sidebar-bottom {
+        margin-left: auto;
+        flex-direction: row;
+        align-items: center;
+    }
+    .sidebar .user-info small {
+        display: none;
+    }
+    .sidebar .btn.w-100 {
+        width: auto !important;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 0 1rem 3rem;
+        min-height: 0;
+    }
+    .main-content > h1.h3 {
+        font-size: 2.6rem;
+    }
+    .row > [class*="col-"] > .card {
+        transform: none !important;
+    }
+    .is-dashboard > h3.fw-bold {
+        margin-left: 112px !important;
+        font-size: 1.2rem;
+    }
+    .kos-mascot {
+        left: -112px;
+        width: 88px;
+        height: 88px;
+        margin-top: -44px;
+    }
+    .kos-toast-stack {
+        top: 0.75rem;
+        right: 0.75rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .sidebar .user-info {
+        display: none;
+    }
+    .is-dashboard > .row {
+        grid-template-columns: 1fr;
+    }
+    .is-dashboard > .row > [class*="col-"]:nth-child(2) > .card,
+    .is-dashboard > .row > [class*="col-"]:nth-child(3) > .card {
+        border-left: 0;
+        border-top: 2px dashed var(--kos-blush);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+    }
+}
