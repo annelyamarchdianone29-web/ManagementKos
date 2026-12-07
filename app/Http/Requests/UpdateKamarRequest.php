@@ -28,7 +28,7 @@ class UpdateKamarRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'nomor_kamar'  => ['required', 'string', 'max:50'],
+            'nomor_kamar'  => ['required', 'string', 'max:50','unique:m_kamar,nomor_kamar'],
             'harga'        => ['required', 'integer', 'min:0'],
             'status_kamar' => ['required', 'in:0,1'],
             'is_active'    => ['required', 'in:0,1'],

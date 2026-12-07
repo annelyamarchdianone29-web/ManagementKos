@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Management Inventaris Barang</title>
+    <title>Management Kos</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="{{ asset('css/style.css') }}?v={{ filemtime(public_path('css/style.css')) }}" rel="stylesheet">
 </head>
@@ -13,7 +13,7 @@
 
     <div class="sidebar">
         <a class="navbar-brand text-white" href="">
-            Management Barang
+            Management Kos
         </a>
         <div class="navbar-nav">
             <a class="nav-link" href="{{ route('dashboard') }}">Dashboard</a>

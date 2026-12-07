@@ -57,8 +57,6 @@ class AssignPenghuniController extends Controller
      */
     public function update(UpdateAssignPenghuniRequest $request, AssignPenghuni $assignPenghuni)
     {
-        $request->validate(['kamar_id' => 'required|exists:m_kamar,id']);
-
         try {
             DB::transaction(function () use ($request, $assignPenghuni) {
                 $assign = AssignPenghuni::lockForUpdate()->findOrFail($assignPenghuni->id);
